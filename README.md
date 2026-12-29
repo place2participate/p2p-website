@@ -27,5 +27,17 @@ For GitHub Pages, publish the **contents** of `dist/` as the site. Vite is
 configured to use relative asset URLs so the built files also work when served
 from a project subpath, such as a repository's GitHub Pages URL.
 
+### GitHub Pages setup
+
+In the repository, open **Settings → Pages → Build and deployment** and set
+**Source** to **GitHub Actions**. The `Deploy React Website` workflow builds the
+app and deploys `dist/`. Do not select **Deploy from a branch**: that serves the
+unbuilt root `index.html`, whose TypeScript entry point cannot run directly in
+the browser.
+
+GitHub may still show its automatically managed `pages-build-deployment`
+workflow in the Actions list. The repository workflow to run is
+**Deploy React Website**.
+
 The page components are in `src/App.tsx`; the site-wide stylesheet is
 `styles.css`.
